@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'driver_leave_status.dart';
 import 'bus_inventory.dart';
 import 'fuel_location.dart';
+import 'login_page.dart';
 
 class DriversHome extends StatelessWidget {
   final User? currentUser = FirebaseAuth.instance.currentUser;
@@ -104,6 +105,14 @@ class DriversHome extends StatelessWidget {
                           icon: Icon(Icons.exit_to_app, color: Colors.white),
                           onPressed: () async {
                             await FirebaseAuth.instance.signOut();
+                            if (context.mounted) {
+                              Navigator.of(context).pushAndRemoveUntil(
+                                MaterialPageRoute(
+                                  builder: (context) => const LoginPage(),
+                                ),
+                                (route) => false,
+                              );
+                            }
                           },
                         ),
                       ),

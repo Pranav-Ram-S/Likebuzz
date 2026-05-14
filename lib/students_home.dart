@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'student_complaint.dart';
+import 'bus_routes.dart';
+import 'login_page.dart';
 
 class StudentsHome extends StatelessWidget {
   final User? currentUser = FirebaseAuth.instance.currentUser;
@@ -101,6 +103,14 @@ class StudentsHome extends StatelessWidget {
                           icon: Icon(Icons.exit_to_app, color: Colors.white),
                           onPressed: () async {
                             await FirebaseAuth.instance.signOut();
+                            if (context.mounted) {
+                              Navigator.of(context).pushAndRemoveUntil(
+                                MaterialPageRoute(
+                                  builder: (context) => const LoginPage(),
+                                ),
+                                (route) => false,
+                              );
+                            }
                           },
                         ),
                       ),
@@ -194,7 +204,7 @@ class StudentsHome extends StatelessWidget {
                               context,
                               MaterialPageRoute(
                                 builder:
-                                    (context) => PlaceholderPage('Bus Routes'),
+                                    (context) => const BusRoutesPage(),
                               ),
                             );
                           },

@@ -4,6 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'admin_leave_approval.dart';
 import 'bus_inventory.dart';
 import 'admin_complaint.dart';
+import 'bus_rescheduling.dart';
+import 'login_page.dart';
 
 class AdminHome extends StatelessWidget {
   final User? currentUser = FirebaseAuth.instance.currentUser;
@@ -106,6 +108,14 @@ class AdminHome extends StatelessWidget {
                           icon: Icon(Icons.exit_to_app, color: Colors.white),
                           onPressed: () async {
                             await FirebaseAuth.instance.signOut();
+                            if (context.mounted) {
+                              Navigator.of(context).pushAndRemoveUntil(
+                                MaterialPageRoute(
+                                  builder: (context) => const LoginPage(),
+                                ),
+                                (route) => false,
+                              );
+                            }
                           },
                         ),
                       ),
@@ -249,9 +259,7 @@ class AdminHome extends StatelessWidget {
                                     context,
                                     MaterialPageRoute(
                                       builder:
-                                          (context) => PlaceholderPage(
-                                            'Bus Rescheduling',
-                                          ),
+                                          (context) => BusReschedulingPage(),
                                     ),
                                   );
                                 },

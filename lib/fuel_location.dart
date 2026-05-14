@@ -5,21 +5,30 @@ import 'package:url_launcher/url_launcher.dart';
 class FuelStationsPage extends StatelessWidget {
   const FuelStationsPage({super.key});
 
-  Future<void> _launchMapsUrl(String url) async {
+  Future<void> _launchMapsUrl(BuildContext context, String url) async {
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } else {
-      throw 'Could not launch $url';
+    try {
+      final success = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (!success && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not open map application')),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error opening map: $e')),
+        );
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    // These URLs will be updated later
-    final String location1Url = "https://maps.google.com/?q=location1";
-    final String location2Url = "https://maps.google.com/?q=location2";
-    final String location3Url = "https://maps.google.com/?q=location3";
+    // These URLs will open Google Maps to search for fuel stations
+    final String allStationsUrl = "https://www.google.com/maps/search/?api=1&query=gas+stations+near+me";
+    final String hpStationsUrl = "https://www.google.com/maps/search/?api=1&query=HP+petrol+pump+near+me";
+    final String indianOilUrl = "https://www.google.com/maps/search/?api=1&query=Indian+Oil+petrol+pump+near+me";
 
     return Scaffold(
       appBar: AppBar(
@@ -107,13 +116,13 @@ class FuelStationsPage extends StatelessWidget {
                         // Location 1
                         _buildLocationCard(
                           context,
-                          title: 'Location 1',
-                          address: 'Update with actual location',
+                          title: 'All Nearby Stations',
+                          address: 'Show all fuel stations near you',
                           gradientColors: [
                             Color(0xFF3498DB),
                             Color(0xFF2980B9),
                           ],
-                          onTap: () => _launchMapsUrl(location1Url),
+                          onTap: () => _launchMapsUrl(context, allStationsUrl),
                         ),
 
                         SizedBox(height: 16),
@@ -121,13 +130,13 @@ class FuelStationsPage extends StatelessWidget {
                         // Location 2
                         _buildLocationCard(
                           context,
-                          title: 'Location 2',
-                          address: 'Update with actual location',
+                          title: 'HP Partner Stations',
+                          address: 'Show nearby HP petrol pumps',
                           gradientColors: [
                             Color(0xFF2ECC71),
                             Color(0xFF27AE60),
                           ],
-                          onTap: () => _launchMapsUrl(location2Url),
+                          onTap: () => _launchMapsUrl(context, hpStationsUrl),
                         ),
 
                         SizedBox(height: 16),
@@ -135,13 +144,13 @@ class FuelStationsPage extends StatelessWidget {
                         // Location 3
                         _buildLocationCard(
                           context,
-                          title: 'Location 3',
-                          address: 'Update with actual location',
+                          title: 'Indian Oil Partner Stations',
+                          address: 'Show nearby Indian Oil petrol pumps',
                           gradientColors: [
                             Color(0xFFE67E22),
                             Color(0xFFD35400),
                           ],
-                          onTap: () => _launchMapsUrl(location3Url),
+                          onTap: () => _launchMapsUrl(context, indianOilUrl),
                         ),
                       ],
                     ),
