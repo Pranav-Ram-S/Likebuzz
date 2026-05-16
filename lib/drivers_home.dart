@@ -1,4 +1,3 @@
-import 'package:bus_management_system/fuel.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -237,27 +236,7 @@ class DriversHome extends StatelessWidget {
                                 },
                               ),
 
-                              SizedBox(height: 16),
 
-                              // Fuel Cost Update Option
-                              _buildOptionCard(
-                                context,
-                                title: 'Fuel Cost Update',
-                                subtitle: 'Update recent fuel expenses',
-                                icon: Icons.receipt_long,
-                                gradientColors: [
-                                  Color(0xFF2ECC71),
-                                  Color(0xFF27AE60),
-                                ],
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => FuelCostUpdate(),
-                                    ),
-                                  );
-                                },
-                              ),
 
                               SizedBox(height: 16),
 
